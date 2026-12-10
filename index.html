@@ -286,25 +286,6 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 .where select option{color:var(--ink)}
 @media (max-width:900px){.map-pin{grid-template-columns:1fr;min-height:0}.map-wrap{max-height:none;max-width:560px}}
 
-/* finder */
-.finder{padding:clamp(60px,8vw,120px) var(--gutter);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);align-items:center}
-.finder h3{font-size:clamp(1.7rem,3vw,2.6rem)}
-.finder p{opacity:.8;margin-top:12px;max-width:46ch}
-.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.filters label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;opacity:.9}
-.filters select{font:inherit;font-size:.92rem;color:#fff;background:rgba(231,239,245,.08);border:1px solid rgba(231,239,245,.25);border-radius:10px;padding:.65em .6em}
-.filters select option{color:var(--ink)}
-.finder-count{margin-top:18px;font-family:var(--f-display);font-size:1.05rem}
-.finder-count b{color:var(--gold);font-size:1.6em;font-variant-numeric:tabular-nums}
-.finder-count{line-height:1.5;min-height:4.5em}
-.finder .fine{font-size:.8rem;opacity:.6;margin-top:10px}
-.crowd{display:grid;grid-template-columns:repeat(16,1fr);align-content:start;gap:clamp(6px,1vw,12px);padding:clamp(16px,2vw,28px);border-radius:24px;background:rgba(231,239,245,.04);border:1px solid rgba(231,239,245,.1)}
-.crowd i{aspect-ratio:1;border-radius:50%;background:rgba(231,239,245,.18);transition:background .5s var(--ease),transform .5s var(--ease),box-shadow .5s}
-.crowd i.on{background:var(--gold);transform:scale(1.35);box-shadow:0 0 14px rgba(228,167,82,.8)}
-.crowd i.near{background:#3fb6c2;transform:scale(1.1)}
-.crowd i.dim{background:rgba(231,239,245,.08)}
-.finder-count .near-lbl{font-size:.82rem;color:#7fd1d9;font-family:var(--f-body)}
-@media (max-width:900px){.finder{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.crowd{grid-template-columns:repeat(12,1fr)}}
 
 /* app showcase */
 .app{position:relative;padding:0 var(--gutter)}
@@ -563,13 +544,30 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 /* quick jump + top */
 .dock{position:fixed;right:var(--gutter);bottom:20px;z-index:40;display:flex;gap:8px;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
 .dock.is-on{opacity:1;transform:none;pointer-events:auto}
-.dock a,.dock button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);text-decoration:none;font-weight:700;font-family:var(--f-display);font-size:.9rem}
+.dock a,.dock button{min-width:44px;height:52px;padding:0 9px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--navy);color:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);text-decoration:none;font-weight:700;font-family:var(--f-display);font-size:.9rem}
 .dock a:nth-child(1){background:var(--teal)}.dock a:nth-child(2){background:#a46d2a}.dock a:nth-child(3){background:#9c3a55}
 .dock svg{width:18px;height:18px}
+.dock span{font-size:.65rem;line-height:1;white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+.fd-name{font-family:var(--f-display);font-weight:600;font-size:1.1rem;color:var(--gold);margin:6px 0 10px}
+a:not([href]).btn,a:not([href]).act,.dest a:not([href]),#chapCard a:not([href]){pointer-events:none;cursor:default}
+a:not([href]).btn{opacity:.75}
+.soon-pill{display:inline-block;padding:10px 18px;border-radius:999px;border:1px dashed currentColor;font-family:var(--f-display);font-weight:600;font-size:.9rem}
+@media (max-width:600px){.foot{padding-bottom:96px}}
+small.fd-by{display:block}
+.nav .nav-reg{display:none}
+@media (max-width:860px){.nav .btn.nav-reg{display:inline-flex;flex:none}}
+@media (max-width:640px){.nav .btn.nav-reg{margin-left:auto}}
+.memory{overflow-x:clip}
+.foot-cols ul{gap:0}.foot-cols li a{display:inline-block;padding:7px 0}
+@media (max-width:600px),(max-height:500px){
+.dock{bottom:calc(10px + env(safe-area-inset-bottom));gap:6px}
+.dock a,.dock button{height:44px;border-radius:13px;gap:2px;padding:0 8px}
+.dock svg{width:16px;height:16px}.dock span{font-size:.6rem}
+.dock.is-on.is-away:not(:focus-within){opacity:0;transform:translateY(16px);pointer-events:none}}
 </style>
 </head>
 <body>
@@ -585,7 +583,8 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
     <li><a href="#celebrate" data-sec="celebrate">Celebrate</a></li>
     <li class="opt"><a href="#homecoming" data-sec="homecoming">Homecoming</a></li>
   </ul>
-  <a class="btn btn-gold" href="#join">Get the app</a>
+  <a class="btn btn-gold">App coming soon</a>
+  <a class="btn btn-gold nav-reg" href="https://mahatma.stutzee.com/" target="_blank" rel="noopener">Register</a>
   <div class="nav-progress" id="navProgress"></div>
 </header>
 
@@ -648,15 +647,16 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
   <div class="fd-pin" id="fdPin">
     <p class="fd-intro" id="fdIntro">Before the corridors, the classrooms and the batches, there was one person who believed in all of it.</p>
     <div class="fd-frame" id="fdFrame">
-      <img src="img/founder-hd.webp" srcset="img/founder-hd-900.webp 900w, img/founder-hd.webp 1677w" sizes="100vw" alt="Our founder and mentor in her office" width="1677" height="938" loading="lazy" decoding="async">
+      <img src="img/founder-hd.webp" srcset="img/founder-hd-900.webp 900w, img/founder-hd.webp 1677w" sizes="100vw" alt="Premalatha Paneerselvam, our founder and mentor, in her office" width="1677" height="938" loading="lazy" decoding="async">
       <canvas data-kind="lamp" aria-hidden="true"></canvas>
     </div>
     <svg class="fd-ring" id="fdRing" viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="96"/><circle class="r2" cx="100" cy="100" r="88"/></svg>
     <div class="fd-halo" id="fdHalo" aria-hidden="true"></div>
     <div class="fd-copy" id="fdCopy">
       <p class="fd-kick">OUR FOUNDER AND MENTOR</p>
+      <p class="fd-name">Premalatha Paneerselvam</p>
       <h2 id="fdTitle">Every Mahatmite walked through a door she opened.</h2>
-      <p class="fd-body">In 1983 she began Mahatma with 32 children and 6 teachers. Four decades on, the school she built is home to more than 11,000 students, and to every one of us who still carries its name.</p>
+      <p class="fd-body">In 1983, she began Mahatma with 32 children and 6 teachers. Four decades on, the school she built is home to more than 11,000 students, and to every one of us who still carries its name.</p>
       <p class="fd-thanks">Thank you, Ma'am.</p>
     </div>
   </div>
@@ -704,7 +704,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
         <span class="big" id="eraBig">2005–2014</span>
         <span class="msg" id="eraMsg">Your classroom memories are part of the Mahatma story.</span>
         <span class="hand" id="eraHand">Got a class photo from these years? Add it to the archive.</span>
-        <a class="btn btn-navy" id="eraBtn" href="#join">Find your batchmates in the app</a>
+        <a class="btn btn-navy" id="eraBtn">Find your batchmates: coming soon</a>
       </div>
     </div>
   </div>
@@ -740,28 +740,13 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
     </div>
   </div>
 
-  <div class="finder" id="finder">
-    <div>
-      <h3>Find your people</h3>
-      <p>The alumni app lets members look each other up by batch, city and profession. Try the filters to see how a search narrows down.</p>
-      <div class="filters">
-        <label for="fEra">Batch<select id="fEra"><option value="">Any</option></select></label>
-        <label for="fCity">City<select id="fCity"><option value="">Any</option></select></label>
-        <label for="fJob">Profession<select id="fJob"><option value="">Any</option></select></label>
-      </div>
-      <p class="finder-count" id="fResult" aria-live="polite"></p>
-      <p class="fine">The dots are an illustration. Real member profiles stay inside the app, visible only to verified alumni.</p>
-    </div>
-    <div class="crowd" id="crowd" aria-hidden="true"></div>
-  </div>
-
   <div class="app" id="app">
     <div class="app-pin" id="appPin">
       <div>
         <h3>Everything Mahatma, in your pocket.</h3>
         <ul class="app-tabs" role="tablist" id="appTabs"></ul>
         <div class="btn-row">
-          <a class="btn btn-gold" href="#join">Get the Alumni App</a>
+          <a class="btn btn-gold">Alumni app coming soon</a>
           <a class="btn btn-line" href="#connect">Explore Alumni Chapters</a>
         </div>
         <p class="fine">Joining, volunteering and registering all happen inside the app.</p>
@@ -794,7 +779,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
     </div>
 
     <div class="cta-band">
-      <a class="btn btn-navy" href="#join">I want to give back</a>
+      <a class="btn btn-navy" href="#give">I want to give back</a>
       <a class="btn btn-line" href="#storyGrid">Explore our impact</a>
     </div>
   </div>
@@ -823,7 +808,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
     </button>
     <div>
       <h3>Then and now</h3>
-      <p>Tap the photo to flip it. At launch, alumni can pair a school-day photo with a present-day one and add it to the album.</p>
+      <p>Tap the photo to flip it. Soon, alumni will be able to pair a school-day photo with a present-day one and add it to the album.</p>
       <div class="wall">
         <b>The memory wall</b>
         <p>Approved quotes and photos from alumni will live here. Send yours through the app or bring it to Homecoming.</p>
@@ -854,12 +839,10 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
         </ul>
         <div class="hc-app">
           <b>Registration is open.</b>
-          <p>Book your Homecoming pass online, then use the alumni app to stay in touch with your batch before the day.</p>
+          <p>Book your Homecoming pass online. The alumni app is coming soon.</p>
           <a class="btn btn-gold hc-reg" href="https://mahatma.stutzee.com/" target="_blank" rel="noopener">Register for Homecoming</a>
-          <p class="hc-url">mahatma.stutzee.com</p>
-          <span class="stores"><a class="store" href="#join" aria-label="Download on the App Store (link to be added)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2-.1 1.6-.8 3-.8s1.8.8 3.1.7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.5zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="#join" aria-label="Get it on Google Play (link to be added)"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 15.5-3.5-3.5L17 8.5l4 2.3c1 .6 1 1.9 0 2.4z"/><path fill="#4285F4" d="M17 15.5 13.5 12l-9.9 9.7c.4.2.9.2 1.4-.1z"/><path fill="#EA4335" d="M17 8.5 5 2.4c-.5-.3-1-.3-1.4-.1l9.9 9.7z"/></svg><span><small>Get it on</small>Google Play</span></a></span>
+          <span class="soon-pill">App coming soon</span>
         </div>
-        <p class="fine">Event and registration details to be confirmed with the association before launch.</p>
       </div>
     </div>
   </div>
@@ -873,10 +856,10 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
         <h2 id="joinTitle">Every way to take part starts in the app.</h2>
         <p class="lede">Homecoming, chapters, mentoring, volunteering, the memory archive. The Mahatma Alumni app is where you sign up for all of it, so the Association knows you're a Mahatmite and can keep you in the loop.</p>
       </div>
-      <div class="join-dl"><span class="stores"><a class="store" href="#join" aria-label="Download on the App Store (link to be added)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2-.1 1.6-.8 3-.8s1.8.8 3.1.7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.5zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="#join" aria-label="Get it on Google Play (link to be added)"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 15.5-3.5-3.5L17 8.5l4 2.3c1 .6 1 1.9 0 2.4z"/><path fill="#4285F4" d="M17 15.5 13.5 12l-9.9 9.7c.4.2.9.2 1.4-.1z"/><path fill="#EA4335" d="M17 8.5 5 2.4c-.5-.3-1-.3-1.4-.1l9.9 9.7z"/></svg><span><small>Get it on</small>Google Play</span></a></span><p class="fine">Store links to be added before launch.</p></div>
+      <div class="join-dl"><span class="soon-pill">App coming soon</span></div>
     </div>
     <ol class="steps">
-      <li><span class="n">1</span><b>Download the app</b><small>Free on iPhone and Android.</small></li>
+      <li><span class="n">1</span><b>Download the app</b><small>Coming soon on iPhone and Android.</small></li>
       <li><span class="n">2</span><b>Verify you're a Mahatmite</b><small>Add your batch and campus so classmates can find you.</small></li>
       <li><span class="n">3</span><b>Join what you love</b><small>Pick activities below and sign up in a tap.</small></li>
     </ol>
@@ -892,17 +875,17 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
       <h2 id="cnTitle">One tree. Many hands.</h2>
       <p class="lede">Close to <b class="cn-count"><span id="cnCount">90</span>+</b> council members, all Mahatmites, organised across departments and batches to bring this dream to reality.</p>
       <ol class="tiers" id="tiers">
-        <li><b>Our founder and mentor</b><small>The roots. Every branch grows from her vision.</small></li>
+        <li><b>Our founder and mentor</b><small class="fd-by">Premalatha Paneerselvam</small><small>The roots. Every branch grows from her vision.</small></li>
         <li><b>Core council</b><small>The trunk. Office bearers who steer the Association.</small></li>
         <li><b>Council</b><small>The limbs. Department leads who turn plans into programs.</small></li>
         <li><b>Departments</b><small>Events & Homecoming, Chapters & Outreach, Mentorship & Careers, Social Impact, Communications & Media, Finance & Administration.</small></li>
         <li><b>Batch representatives</b><small>The leaves. One voice for every batch.</small></li>
       </ol>
-      <a class="btn btn-gold" href="#join">Join a committee in the app</a>
+      <a class="btn btn-gold">Join a committee: coming soon</a>
     </div>
     <div class="pin-slot"><div class="grove" id="grove" aria-hidden="true">
       <canvas id="treeCanvas"></canvas>
-      <div class="anno" data-a="root"><b>Our founder and mentor</b><small>The roots. Every branch grows from her vision.</small></div>
+      <div class="anno" data-a="root"><b>Our founder and mentor</b><small class="fd-by">Premalatha Paneerselvam</small><small>The roots. Every branch grows from her vision.</small></div>
       <div class="anno" data-a="core"><b>Core council</b><small>The trunk. Office bearers who steer the Association.</small></div>
       <div class="anno" data-a="council"><b>Council</b><small>The limbs. Department leads who turn plans into programs.</small></div>
       <div class="anno" data-a="reps"><b>Batch representatives</b><small>The leaves. <span class="cn-count"><span id="cnCount2">90</span>+</span> members, one voice for every batch.</small></div>
@@ -919,7 +902,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
   </div>
   <h2 id="jrTitle">“We may have graduated. But we're far from finished.”</h2>
   <div class="dest">
-    <a href="#join"><span class="word" aria-hidden="true">CONNECT</span><h3>Find your people again.</h3><p>Get the alumni app and look up your batch.</p><span class="go">Get the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a><span class="word" aria-hidden="true">CONNECT</span><h3>Find your people again.</h3><p>Get the alumni app and look up your batch.</p><span class="go">App coming soon</span></a>
     <a href="#give"><span class="word" aria-hidden="true">CONTRIBUTE</span><h3>Give your story a purpose.</h3><p>Mentor, volunteer or back an initiative.</p><span class="go">Choose how to help <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a href="#homecoming"><span class="word" aria-hidden="true">CELEBRATE</span><h3>Make the next memory.</h3><p>See you in Madurai on December 27.</p><span class="go">Register for Homecoming <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
@@ -935,19 +918,19 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
       <p class="three">Connect. Contribute. Celebrate.</p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><h4>Association</h4><ul><li><a href="#memory">About</a></li><li><a href="#council">Council</a></li><li><a href="#connect">Chapters</a></li><li><a href="#journey">Contact</a></li></ul></div>
+      <div><h4>Association</h4><ul><li><a href="#founder">About</a></li><li><a href="#council">Council</a></li><li><a href="#connect">Chapters</a></li><li><a href="mailto:info@mahatmaalumni.com">Contact</a></li><li><a href="mailto:info@mahatmaalumni.com">info@mahatmaalumni.com</a></li></ul></div>
       <div><h4>Take part</h4><ul><li><a href="#app">Alumni app</a></li><li><a href="#storyGrid">Social impact</a></li><li><a href="#join">Get involved</a></li><li><a href="#homecoming">Homecoming 2026</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#top">Privacy policy</a></li><li><a href="#top">Terms of use</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
     </nav>
   </div>
   <div class="foot-base"><span>© 2026 Mahatma Alumni Association, Madurai</span><span>Once a Mahatmite. Always a Mahatmite.</span></div>
 </footer>
 
 <div class="dock" id="dock">
-  <a href="#connect" aria-label="Jump to Connect" title="Connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg></a>
-  <a href="#contribute" aria-label="Jump to Contribute" title="Contribute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></a>
-  <a href="#celebrate" aria-label="Jump to Celebrate" title="Celebrate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></a>
-  <button type="button" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <a href="#connect" aria-label="Jump to Connect" title="Connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6"/></svg><span>Connect</span></a>
+  <a href="#contribute" aria-label="Jump to Contribute" title="Contribute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Contribute</span></a>
+  <a href="#celebrate" aria-label="Jump to Celebrate" title="Celebrate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Celebrate</span></a>
+  <button type="button" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Top</span></button>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <svg class="comet" id="comet" aria-hidden="true"><defs><linearGradient id="cometGrad" gradientUnits="userSpaceOnUse" id2="x"><stop offset="0" stop-color="#E4A752" stop-opacity="0"/><stop offset="1" stop-color="#fff1cf" stop-opacity="1"/></linearGradient></defs><path id="cometPath" fill="none" stroke="url(#cometGrad)" stroke-width="4" stroke-linecap="round"/></svg>
@@ -1030,7 +1013,7 @@ $('#bellBtn').addEventListener('click',e=>{const b=e.currentTarget;b.classList.r
 const tape=$('#tapeLine');[1983,1993,2003,2013,2026].forEach(y=>{const t=document.createElement('span');t.className='tick';t.style.left=((y-1983)/(2026-1983)*100)+'%';t.innerHTML=`<span>${y}</span>`;tape.appendChild(t)});
 
 /* year counter notes */
-const yrNotes=[[1983,'32 children. 6 teachers. Day one.'],[1990,'More classrooms. Louder corridors.'],[2000,'A new century of batches.'],[2012,'Four houses, thousands of rivals.'],[2020,'Classes moved online. Friendships didn\'t.'],[2026,'More than 11,000 students today.']];
+const yrNotes=[[1983,'32 children. 6 teachers. Day one.'],[1984,'The early years.'],[1990,'More classrooms. Louder corridors.'],[2000,'A new century of batches.'],[2012,'Four houses, thousands of rivals.'],[2020,'Classes moved online. Friendships didn\'t.'],[2026,'More than 11,000 students today.']];
 function setYear(y){$('#yr').textContent=y;let n=yrNotes[0][1];for(const [yy,t] of yrNotes) if(y>=yy) n=t;const el=$('#yrNote');if(el.textContent!==n) el.textContent=n;}
 
 /* ---------- batch selector ---------- */
@@ -1046,7 +1029,7 @@ eras.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.
 erasEl.addEventListener('keydown',e=>{const bs=$$('.era',erasEl);let i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true');if(['ArrowRight','ArrowDown'].includes(e.key))i=(i+1)%bs.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))i=(i-1+bs.length)%bs.length;else return;e.preventDefault();pickEra(i);bs[i].focus()});
 function pickEra(i){$$('.era',erasEl).forEach((b,j)=>{b.setAttribute('aria-checked',j===i?'true':'false');b.tabIndex=j===i?0:-1});const e=eras[i];
   const out=[$('#eraBig'),$('#eraMsg'),$('#eraHand')];
-  const apply=()=>{$('#eraBig').textContent=e.id;$('#eraMsg').textContent=e.msg;$('#eraHand').textContent=e.hand;$('#fEra').value=e.id;runFinder()};
+  const apply=()=>{$('#eraBig').textContent=e.id;$('#eraMsg').textContent=e.msg;$('#eraHand').textContent=e.hand;};
   if(hasGsap&&!reduce){gsap.to(out,{autoAlpha:0,y:-8,duration:.2,stagger:.03,onComplete:()=>{apply();gsap.fromTo(out,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.45,stagger:.05,ease:'power2.out'})}})}else apply();}
 
 /* bridge minis */
@@ -1096,32 +1079,9 @@ function selectChapter(id){const p=placed.find(c=>c.id===id);
   $$('.map-node',svg).forEach(n=>n.classList.toggle('is-active',n.dataset.id===id));
   $$('.map-arc',svg).forEach(a=>a.style.strokeWidth=a.dataset.id===id?3:1.6);
   whereSel.value=id;
-  $('#chapCard').innerHTML=`<div class="km">${p.id==='madurai'?'0':p.km.toLocaleString('en-IN')}<small>km from the school gate</small></div><h4>${p.name} chapter</h4><p>${p.blurb} Chapter contacts and photos to be confirmed by the association.</p><a href="#join">Join this chapter in the app</a>`;
+  $('#chapCard').innerHTML=`<div class="km">${p.id==='madurai'?'0':p.km.toLocaleString('en-IN')}<small>km from the school gate</small></div><h4>${p.name} chapter</h4><p>${p.blurb}</p><a>Chapter sign-up coming soon</a>`;
   if(hasGsap&&!reduce) gsap.fromTo('#chapCard > *',{y:10,autoAlpha:0},{y:0,autoAlpha:1,stagger:.05,duration:.4,ease:'power2.out'});}
 selectChapter('chennai');
-
-/* ---------- finder ---------- */
-const cities=['Madurai','Chennai','Bengaluru','Dubai','Singapore','London','New York','Sydney'];
-const jobs=['Engineering','Medicine','Design','Business','Law','Teaching','Research'];
-['fEra','fCity','fJob'].forEach((id,i)=>{const s=$('#'+id);[eras.map(e=>e.id),cities,jobs][i].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o)});s.addEventListener('change',runFinder)});
-const crowd=$('#crowd');let seedN=7;const rnd=()=>(seedN=(seedN*9301+49297)%233280)/233280;
-const people=[...Array(192)].map(()=>({era:eras[Math.floor(rnd()*eras.length)].id,city:cities[Math.floor(rnd()*cities.length)],job:jobs[Math.floor(rnd()*jobs.length)]}));
-people.forEach(()=>crowd.appendChild(document.createElement('i')));
-function hashStr(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-let finderTimers=[];
-function runFinder(){finderTimers.forEach(clearTimeout);finderTimers=[];const f=[$('#fEra').value,$('#fCity').value,$('#fJob').value].filter(Boolean);
-  const dots=$$('i',crowd),out=$('#fResult');
-  dots.forEach(d=>d.classList.remove('on','near','dim'));
-  if(!f.length){out.innerHTML='Pick a batch, city or profession to light up the people who match.';return}
-  const h=hashStr(f.join('|'));
-  const full=[0,18+h%14,7+h%9,3+h%6][f.length], near=f.length>1?[0,0,14+h%10,9+h%8][f.length]:0;
-  // shuffle dot order from the same hash so a search always lights the same people
-  let seed=h||1;const order=dots.map((_,i)=>i).sort(()=>((seed=(seed*1103515245+12345)>>>0)/4294967296)-.5);
-  dots.forEach(d=>d.classList.add('dim'));
-  order.slice(0,full).forEach((i,k)=>finderTimers.push(setTimeout(()=>{dots[i].classList.remove('dim');dots[i].classList.add('on')},reduce?0:k*45)));
-  order.slice(full,full+near).forEach((i,k)=>finderTimers.push(setTimeout(()=>{dots[i].classList.remove('dim');dots[i].classList.add('near')},reduce?0:(full+k)*25)));
-  out.innerHTML=`<b>${full}</b> alumni match everything you picked`+(near?`<br><span class="near-lbl">${near} more match all but one</span>`:'');}
-$('#fEra').value='2005–2014';runFinder();
 
 /* ---------- app showcase ---------- */
 const avc=['#176F79','#E4A752','#2F5DA8','#C2412D'];
@@ -1143,8 +1103,7 @@ const ways=[
     {t:'Volunteer at an event',s:'Homecoming, chapter meets',what:'Help with registration, guiding guests and running sessions on the day.',time:'One day, a few times a year',cta:'Register to volunteer'},
     {t:'Join a community drive',s:'Clean-ups, camps',what:'Support on-ground programs such as clean-up drives and health camps.',time:'Half a day per drive',cta:'Join the next drive'}]},
   {k:'Knowledge',s:'Mentor',h:'Mentor students and fellow alumni.',ex:[
-    {t:'Mentor a student',s:'Careers and higher studies',what:'Short conversations with students about career paths, college choices and studying abroad.',time:'About 1 hour a month, for a term',cta:'Register interest in mentoring'},
-    {t:'Give a talk at school',s:'Share your field',what:'A session for senior students on what your work actually looks like.',time:'One session, about 45 minutes',cta:'Offer a talk'}]},
+    {t:'Mentor a student',s:'Careers and higher studies',what:'Short conversations with students about career paths, college choices and studying abroad.',time:'About 1 hour a month, for a term',cta:'Register interest in mentoring'}]},
   {k:'Opportunities',s:'Open doors',h:'Create openings for students and young alumni.',ex:[
     {t:'Offer an internship',s:'At your workplace',what:'Host a student or recent graduate for a structured internship.',time:'Set by you',cta:'Offer an internship'},
     {t:'Refer a role',s:'Jobs board in the app',what:'Post openings from your company for the alumni community.',time:'A few minutes per posting',cta:'Share an opening'}]},
@@ -1156,7 +1115,7 @@ const wayTabs=$('#wayTabs'),wayPanel=$('#wayPanel');
 ways.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='wt'+i;b.setAttribute('aria-controls','wayPanel');b.setAttribute('aria-selected',i===1);b.innerHTML=`<b>${w.k}</b><span>${w.s}</span>`;b.addEventListener('click',()=>showWay(i));wayTabs.appendChild(b)});
 function showWay(i){$$('button',wayTabs).forEach((b,j)=>b.setAttribute('aria-selected',j===i));wayPanel.setAttribute('aria-labelledby','wt'+i);const w=ways[i];
   wayPanel.innerHTML=`<h3>${w.h}</h3><div class="examples">${w.ex.map((e,j)=>`<button type="button" class="ex" aria-expanded="${j===0}" data-j="${j}"><b>${e.t}</b><small>${e.s}</small></button>`).join('')}</div><div class="ex-detail" id="exDetail"></div>`;
-  const show=j=>{const e=w.ex[j];$$('.ex',wayPanel).forEach((b,k)=>b.setAttribute('aria-expanded',k===j));$('#exDetail').innerHTML=`<dl><dt>What it involves</dt><dd>${e.what}</dd><dt>Commitment</dt><dd>${e.time}</dd></dl><a class="btn btn-navy" href="#join" data-intent="${e.t}">${e.cta} in the app</a>`;if(hasGsap&&!reduce)gsap.fromTo('#exDetail',{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.35,ease:'power2.out'})};
+  const show=j=>{const e=w.ex[j];$$('.ex',wayPanel).forEach((b,k)=>b.setAttribute('aria-expanded',k===j));$('#exDetail').innerHTML=`<dl><dt>What it involves</dt><dd>${e.what}</dd><dt>Commitment</dt><dd>${e.time}</dd></dl><a class="btn btn-navy" data-intent="${e.t}">${e.cta}: coming soon</a>`;if(hasGsap&&!reduce)gsap.fromTo('#exDetail',{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.35,ease:'power2.out'})};
   $$('.ex',wayPanel).forEach(b=>b.addEventListener('click',()=>show(+b.dataset.j)));show(0);}
 showWay(1);
 
@@ -1176,7 +1135,7 @@ const stories=[
   {i:'leaf',t:'Environment',p:'Green drives and tree planting with students and alumni together.'},
   {i:'hands',t:'Community welfare',p:'Alumni showing up for neighbours who need a hand.'},
 ];
-$('#storyGrid').innerHTML=stories.map(s=>`<article class="story">${ic[s.i]}<h4>${s.t}</h4><p>${s.p}</p><span class="ph">Photos and verified results to be added</span></article>`).join('');
+$('#storyGrid').innerHTML=stories.map(s=>`<article class="story">${ic[s.i]}<h4>${s.t}</h4><p>${s.p}</p></article>`).join('');
 
 /* threads: network lines arriving at people */
 (function(){const t=$('#threads');let h='';for(let i=0;i<14;i++){const x1=80+i*80,x2=200+((i*137)%800);h+=`<path d="M${x1} 0 C${x1} 80 ${x2} 70 ${x2} 160" fill="none" stroke="#E4A752" stroke-opacity="${.25+(i%4)*.12}" stroke-width="1.4" class="thr"/>`}t.innerHTML=h})();
@@ -1190,14 +1149,14 @@ $('#albumStage').innerHTML=[...tiles1,...tiles2].map(([k,t,c])=>`<figure class="
 /* take part: activities, all joined through the app */
 (function(){const I=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const acts=[
-    ['#102B46',I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),'Homecoming 2026','December 27 in Madurai. Book your pass at mahatma.stutzee.com.','Events tab','https://mahatma.stutzee.com/'],
+    ['#102B46',I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),'Homecoming 2026','December 27 in Madurai. Book your pass online.','Events tab','https://mahatma.stutzee.com/'],
     ['#176F79',I('<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/>'),'Chapter meet-ups','Find the chapter in your city and join its gatherings.','Chapters tab'],
     ['#a46d2a',I('<path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13l-4-2-4 2-4-2z"/>'),'Mentor a student','Share an hour a month with students choosing their path.','Mentorship tab'],
     ['#3C8A4E',I('<path d="M7 20c-2-6 3-13 13-14-1 10-8 15-14 14z"/><path d="M4 22l7-7"/>'),'Volunteer drives','Clean Madurai, eye camps, green drives and community welfare.','Events tab'],
     ['#9c3a55',I('<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'),'Share to the archive','Upload class photos and memories for the Memory Lane album.','Profile, then Memories'],
     ['#2F5DA8',I('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5"/>'),'Help run the Association','Join a committee and help plan what comes next.','Announcements tab'],
   ];
-  $('#acts').innerHTML=acts.map(([c,ic,t,d,w,href])=>`<a class="act" href="${href||'#join'}"${href?' target="_blank" rel="noopener"':''}><span class="ic" style="background:${c}">${ic}</span><span class="act-txt"><b>${t}</b><small>${d}</small><span class="where">In the app: ${w}</span></span></a>`).join('');
+  $('#acts').innerHTML=acts.map(([c,ic,t,d,w,href])=>`<a class="act"${href?` href="${href}" target="_blank" rel="noopener"`:''}><span class="ic" style="background:${c}">${ic}</span><span class="act-txt"><b>${t}</b><small>${d}</small><span class="where">${href?'Book online':'Coming soon in the app'}</span></span></a>`).join('');
 })();
 
 /* album: a pile that spreads into a scrapbook grid and gathers back */
@@ -1255,6 +1214,8 @@ function initCoins(){
 }
 /* dock + nav */
 const nav=$('#nav'),dock=$('#dock'),skip=$('#skipIntro');
+let lastY=scrollY;
+addEventListener('scroll',()=>{const d=scrollY-lastY;if(Math.abs(d)<6)return;dock.classList.toggle('is-away',d>0);lastY=scrollY},{passive:true});
 $('#toTop').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 
 if(!hasGsap||reduce){
@@ -1447,7 +1408,6 @@ mm.add('(max-width:900px)',()=>{
     .to(arcPaths,{strokeDashoffset:0,stagger:.06,duration:.35,ease:'none'},.15)
     .from('.map-node',{autoAlpha:0,scale:0,transformOrigin:'center',stagger:.06,duration:.15},.25);
 });
-gsap.from('.crowd i',{scale:0,autoAlpha:0,stagger:{each:.004,from:'random'},duration:.4,clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:'#finder',start:'top 75%',toggleActions:'play none none reverse'}});
 
 // App: phone screens change with scroll (desktop); tabs everywhere
 mm.add('(min-width:901px)',()=>{
