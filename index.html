@@ -393,19 +393,10 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 .album-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:22px}
 .album-note{font-size:.88rem;color:var(--ink-soft)}
 
-.cel-play{padding:clamp(60px,8vw,110px) var(--gutter);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);align-items:center}
-.flip{perspective:1200px;width:min(340px,80vw);aspect-ratio:4/5;margin:0 auto;display:block}
-.flip-in{display:block;position:relative;width:100%;height:100%;transition:transform .9s var(--ease);transform-style:preserve-3d}
-.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf8;padding:14px 14px 0;box-shadow:0 30px 50px -30px rgba(16,43,70,.6);display:flex;flex-direction:column}
-.flip-face svg{width:100%;height:auto;aspect-ratio:1/1}
-.flip-face .cap{text-align:left;color:var(--ink);font-family:var(--f-hand);font-size:1.5rem;padding:10px 4px;line-height:1.1}
-.flip-back{transform:rotateY(180deg)}
-.cel-play h3{font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--navy)}
-.cel-play p{color:var(--ink-soft);margin-top:12px;max-width:46ch}
-.wall{margin-top:26px;border:2px dashed rgba(16,43,70,.2);border-radius:18px;padding:20px 22px;background:rgba(255,255,255,.55)}
+.cel-wall{padding:clamp(50px,7vw,90px) var(--gutter);max-width:760px;margin:0 auto;text-align:center}
+.wall{border:2px dashed rgba(16,43,70,.2);border-radius:18px;padding:20px 22px;background:rgba(255,255,255,.55)}
 .wall b{font-family:var(--f-display);color:var(--navy)}
-.wall p{margin-top:4px;font-size:.93rem}
+.wall p{margin-top:4px;font-size:.93rem;color:var(--ink-soft)}
 
 /* homecoming */
 .homecoming{position:relative;padding:0 var(--gutter) clamp(80px,10vw,140px)}
@@ -451,7 +442,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 .reg .status.err{color:#ffb4a3}
 .reg .status.ok{color:var(--gold)}
 .hc .fine{font-size:.78rem;opacity:.55;margin-top:8px}
-@media (max-width:900px){.cel-play,.hc{grid-template-columns:minmax(0,1fr)}.hc h2{font-size:clamp(2.2rem,11vw,3.6rem)}.countdown .cd b{font-size:clamp(1.8rem,9vw,2.6rem)}.countdown i{font-size:1.6rem}.reg .row2{grid-template-columns:1fr}}
+@media (max-width:900px){.hc{grid-template-columns:minmax(0,1fr)}.hc h2{font-size:clamp(2.2rem,11vw,3.6rem)}.countdown .cd b{font-size:clamp(1.8rem,9vw,2.6rem)}.countdown i{font-size:1.6rem}.reg .row2{grid-template-columns:1fr}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
 
 /* ---------- TAKE PART ---------- */
@@ -809,21 +800,11 @@ small.fd-by{display:block}
     </div>
   </div>
 
-  <div class="cel-play">
-    <button class="flip" id="flip" aria-pressed="false" type="button" aria-label="Flip between then and now">
-      <span class="flip-in">
-        <span class="flip-face"><svg viewBox="0 0 200 200" id="thenArt"></svg><span class="cap">Then. Std IV, front row, hair oiled flat.</span></span>
-        <span class="flip-face flip-back"><svg viewBox="0 0 200 200" id="nowArt"></svg><span class="cap">Now. Same grin. Slightly more grey.</span></span>
-      </span>
-    </button>
-    <div>
-      <h3>Then and now</h3>
-      <p>Tap the photo to flip it. Soon, alumni will be able to pair a school-day photo with a present-day one and add it to the album.</p>
+  <div class="cel-wall">
       <div class="wall">
         <b>The memory wall</b>
         <p>Approved quotes and photos from alumni will live here. Send yours through the app or bring it to Homecoming.</p>
       </div>
-    </div>
   </div>
 
   <div class="homecoming" id="homecoming">
@@ -955,29 +936,6 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
 if(hasGsap) gsap.registerPlugin(ScrollTrigger);
-
-/* ---------- illustrated photo stand-ins (swap for archive photos) ---------- */
-const H={b:'#2F5DA8',r:'#C2412D',g:'#3C8A4E',y:'#E8B931'};
-function art(kind,tint){
-  const t=tint||'#e9d9bc';
-  const sepia=`<defs><linearGradient id="sk${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfb4"/><stop offset="1" stop-color="${t}"/></linearGradient></defs>`;
-  switch(kind){
-  case 'gate': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#skgate)"/><circle cx="150" cy="40" r="16" fill="#f2b45a" opacity=".8"/><rect y="118" width="200" height="42" fill="#b99569"/><rect x="38" y="46" width="22" height="76" fill="#8a5b3a"/><rect x="140" y="46" width="22" height="76" fill="#8a5b3a"/><path d="M38 52 Q100 4 162 52" fill="none" stroke="#6d4429" stroke-width="10"/><text x="100" y="40" text-anchor="middle" font-family="Sora" font-size="11" font-weight="700" fill="#fff6e2" letter-spacing="2">MAHATMA</text>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${64+i*9.5}" y="64" width="2.6" height="56" fill="#3b2a1e"/>`).join('')}<rect x="60" y="70" width="80" height="2.5" fill="#3b2a1e"/><rect x="60" y="104" width="80" height="2.5" fill="#3b2a1e"/></svg>`;
-  case 'assembly': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#skassembly)"/><rect y="70" width="200" height="90" fill="#c9a676"/><rect x="170" y="14" width="2.5" height="70" fill="#5a4030"/><path d="M172.5 16h20v12h-20z" fill="#E4A752"/>${[0,1,2,3].map(r=>[...Array(10)].map((_,c)=>{const col=[H.b,H.r,H.g,H.y][c%4];const x=20+c*15+(r%2)*6,y=84+r*18;return `<circle cx="${x}" cy="${y}" r="4" fill="#3b2a1e"/><rect x="${x-4.5}" y="${y+4}" width="9" height="10" rx="2" fill="${col}" opacity=".85"/>`}).join('')).join('')}</svg>`;
-  case 'board': return `<svg viewBox="0 0 200 160"><rect width="200" height="160" fill="#d9c6a4"/><rect x="14" y="16" width="172" height="104" rx="3" fill="#7a5233"/><rect x="20" y="22" width="160" height="92" fill="#2f4a3a"/><text x="34" y="58" font-family="Caveat" font-size="24" fill="#eef0e6" opacity=".92">Good morning!</text><text x="34" y="84" font-family="Caveat" font-size="15" fill="#eef0e6" opacity=".7">Std V-B   Thought for the day:</text><text x="34" y="102" font-family="Caveat" font-size="15" fill="#eef0e6" opacity=".7">be kind, be curious</text><rect x="120" y="116" width="26" height="9" rx="2" fill="#a77a54"/><rect x="0" y="128" width="200" height="32" fill="#a58761"/></svg>`;
-  case 'houseday': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#skhouseday)"/><path d="M-10 160 Q100 60 210 160" fill="#b4573c"/>${[0,1,2,3].map(i=>`<path d="M${-10+i*0} ${160-i*0} Q100 ${74+i*16} 210 160" fill="none" stroke="#fff" stroke-width="1.4" opacity=".75"/>`).join('')}${[H.b,H.r,H.g,H.y].map((c,i)=>`<rect x="${28+i*44}" y="20" width="2" height="44" fill="#5a4030"/><path d="M${30+i*44} 22h22l-6 8 6 8h-22z" fill="${c}"/>`).join('')}</svg>`;
-  case 'tree': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#sktree)"/><rect y="118" width="200" height="42" fill="#b99569"/><rect x="92" y="62" width="16" height="64" fill="#6d4429"/><circle cx="100" cy="52" r="42" fill="#4f7a45"/><circle cx="70" cy="66" r="26" fill="#5d8a4f"/><circle cx="132" cy="64" r="28" fill="#5d8a4f"/><rect x="40" y="112" width="120" height="6" fill="#7a5233"/><rect x="46" y="118" width="4" height="14" fill="#7a5233"/><rect x="150" y="118" width="4" height="14" fill="#7a5233"/><rect x="60" y="102" width="18" height="10" rx="2" fill="${H.b}"/><rect x="120" y="102" width="18" height="10" rx="2" fill="${H.r}"/></svg>`;
-  case 'bell': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#skbell)"/><rect x="40" y="18" width="120" height="8" fill="#6d4429"/><rect x="96" y="26" width="8" height="16" fill="#6d4429"/><path d="M70 104 Q70 46 100 42 Q130 46 130 104 Z" fill="#c8963e"/><path d="M62 104h76v8H62z" fill="#a8792c"/><circle cx="100" cy="120" r="7" fill="#8a5b3a"/><path d="M84 62 Q90 54 98 52" stroke="#f6dfa0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
-  case 'lights': return `<svg viewBox="0 0 200 160"><rect width="200" height="160" fill="#1b2a44"/><path d="M0 30 Q50 60 100 34 Q150 8 200 40" fill="none" stroke="#5a4a3a"/>${[...Array(12)].map((_,i)=>{const x=8+i*16.5,y=30+Math.sin(i*.9)*14+12;return `<circle cx="${x}" cy="${y}" r="4" fill="#ffd27a"/><circle cx="${x}" cy="${y}" r="10" fill="#ffd27a" opacity=".18"/>`}).join('')}<rect y="110" width="200" height="50" fill="#2a3a58"/>${[...Array(9)].map((_,i)=>`<circle cx="${18+i*21}" cy="${104+(i%2)*4}" r="7" fill="#0e1828"/><rect x="${10+i*21}" y="${110+(i%2)*4}" width="16" height="30" rx="5" fill="#0e1828"/>`).join('')}</svg>`;
-  case 'group': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#skgroup)"/><rect y="40" width="200" height="12" fill="#8a5b3a" opacity=".35"/>${[0,1,2].map(r=>[...Array(8-r)].map((_,c)=>{const x=24+c*21+r*10,y=70+r*24;return `<circle cx="${x}" cy="${y}" r="7" fill="#3b2a1e"/><rect x="${x-8}" y="${y+7}" width="16" height="18" rx="4" fill="${['#f4efe4','#d9e2ea','#e8d9c0'][r]}"/>`}).join('')).join('')}<text x="100" y="32" text-anchor="middle" font-family="Caveat" font-size="18" fill="#5a4030">Batch reunion</text></svg>`;
-  case 'banquet': return `<svg viewBox="0 0 200 160"><rect width="200" height="160" fill="#3a2433"/>${[0,1,2].map(i=>`<ellipse cx="${40+i*60}" cy="112" rx="26" ry="9" fill="#f4efe4"/><rect x="${38+i*60}" y="92" width="4" height="18" fill="#E4A752"/><circle cx="${40+i*60}" cy="90" r="3" fill="#ffd27a"/><circle cx="${40+i*60}" cy="90" r="12" fill="#ffd27a" opacity=".15"/>`).join('')}${[...Array(14)].map((_,i)=>`<circle cx="${(i*37)%200}" cy="${10+(i*23)%60}" r="1.6" fill="#ffd27a" opacity=".7"/>`).join('')}</svg>`;
-  case 'stage': return `<svg viewBox="0 0 200 160"><rect width="200" height="160" fill="#142238"/><path d="M60 0 L20 140 H180 L140 0Z" fill="#f6e3b4" opacity=".12"/><rect y="120" width="200" height="40" fill="#5a3a24"/><rect x="98" y="70" width="3" height="50" fill="#ccc"/><circle cx="99.5" cy="68" r="5" fill="#333"/><circle cx="80" cy="84" r="9" fill="#0e1828"/><rect x="70" y="93" width="20" height="28" rx="6" fill="#0e1828"/></svg>`;
-  case 'cake': return `<svg viewBox="0 0 200 160">${sepia}<rect width="200" height="160" fill="url(#skcake)"/><rect x="50" y="84" width="100" height="44" rx="6" fill="#f4efe4"/><rect x="50" y="84" width="100" height="10" fill="#E4A752"/><rect x="66" y="56" width="68" height="30" rx="5" fill="#fff8ec"/><text x="100" y="77" text-anchor="middle" font-family="Caveat" font-size="15" fill="#C2412D">Once a Mahatmite</text>${[0,1,2].map(i=>`<rect x="${86+i*12}" y="40" width="3" height="16" fill="#2F5DA8"/><path d="M${87.5+i*12} 32 q3 4 0 8 q-3 -4 0 -8z" fill="#f2b45a"/>`).join('')}<rect y="128" width="200" height="32" fill="#b99569"/></svg>`;
-  case 'kidthen': return `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#d8c6a2"/><rect y="150" width="200" height="50" fill="#b89a70"/><circle cx="100" cy="82" r="34" fill="#7a4e34"/><path d="M66 74 Q100 34 134 74 Q120 60 100 60 Q80 60 66 74z" fill="#1d140e"/><circle cx="88" cy="84" r="3" fill="#1d140e"/><circle cx="112" cy="84" r="3" fill="#1d140e"/><path d="M88 98 Q100 108 112 98" stroke="#1d140e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 200 Q56 128 100 124 Q144 128 148 200z" fill="#f4efe4"/><path d="M92 126 L100 150 L108 126" fill="${H.b}"/></svg>`;
-  case 'adultnow': return `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#cfdde6"/><circle cx="100" cy="78" r="32" fill="#7a4e34"/><path d="M68 70 Q100 30 132 70 Q118 54 100 56 Q82 54 68 70z" fill="#4b4642"/><path d="M84 66 q4 -3 8 0 M108 66 q4 -3 8 0" stroke="#4b4642" stroke-width="2" fill="none"/><circle cx="88" cy="80" r="3" fill="#1d140e"/><circle cx="112" cy="80" r="3" fill="#1d140e"/><rect x="80" y="74" width="16" height="11" rx="4" fill="none" stroke="#1d140e" stroke-width="1.8"/><rect x="104" y="74" width="16" height="11" rx="4" fill="none" stroke="#1d140e" stroke-width="1.8"/><path d="M88 94 Q100 104 112 94" stroke="#1d140e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 200 Q50 120 100 116 Q150 120 156 200z" fill="#102B46"/><path d="M92 118 L100 146 L108 118" fill="#F7F2E9"/></svg>`;
-  }
-  return '';
-}
 
 /* ---------- ambient canvases for the three pillars ---------- */
 function ambient(canvas){
@@ -1192,9 +1150,6 @@ const album=(function(){const stage=$('#albumStage'),btn=$('#albumToggle'),note=
   return{init,tiles}})();
 album.init();
 
-/* flip */
-$('#thenArt').outerHTML=art('kidthen').replace('<svg','<svg id="thenArt"');$('#nowArt').outerHTML=art('adultnow').replace('<svg','<svg id="nowArt"');
-$('#flip').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
 
 /* countdown */
 (function(){const target=new Date('2026-12-27T00:00:00+05:30').getTime();const pad=n=>String(n).padStart(2,'0');
