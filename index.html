@@ -27,7 +27,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{font-family:var(--f-body);background:var(--navy);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,svg,canvas{display:block;max-width:100%}
 a{color:inherit}
@@ -1172,7 +1172,11 @@ function initCoins(){
 const nav=$('#nav'),dock=$('#dock'),skip=$('#skipIntro');
 let lastY=scrollY;
 addEventListener('scroll',()=>{const d=scrollY-lastY;if(Math.abs(d)<6)return;dock.classList.toggle('is-away',d>0);lastY=scrollY},{passive:true});
-$('#toTop').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+/* back to the intro: jump, don't smooth-scroll back through every pinned scene */
+function toTop(e){e.preventDefault();scrollTo(0,0);
+  if(hasGsap){ScrollTrigger.update();ScrollTrigger.getAll().forEach(st=>{const t=st.getTween&&st.getTween();t&&t.progress(1)})}}
+$('#toTop').addEventListener('click',toTop);
+$('.nav-brand').addEventListener('click',toTop);
 
 if(!hasGsap||reduce){
   /* Readable, non-pinned journey */
