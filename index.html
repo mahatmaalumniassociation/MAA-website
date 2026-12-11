@@ -385,7 +385,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 .tile{flex:none;width:clamp(180px,22vw,280px);background:#fff;padding:10px 10px 12px;border-radius:6px;box-shadow:0 18px 30px -20px rgba(16,43,70,.5)}
 .tile svg,.tile img{display:block;width:100%;height:auto;aspect-ratio:5/4;border-radius:3px;object-fit:cover}
 .tile figcaption{font-family:var(--f-hand);font-size:1.25rem;margin-top:6px;color:#2a3440;line-height:1.1}
-.album{max-width:1240px;margin:clamp(30px,5vw,60px) auto 0;padding:0 var(--gutter)}
+.album{max-width:1240px;margin:clamp(30px,5vw,60px) auto clamp(60px,8vw,110px);padding:0 var(--gutter)}
 .album-stage{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .album-stage.is-live{display:block;position:relative;height:520px;transition:height .8s var(--ease);cursor:pointer}
 .album-stage.is-live .tile{position:absolute;left:0;top:0;margin:0;will-change:transform}
@@ -393,10 +393,6 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 .album-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:22px}
 .album-note{font-size:.88rem;color:var(--ink-soft)}
 
-.cel-wall{padding:clamp(50px,7vw,90px) var(--gutter);max-width:760px;margin:0 auto;text-align:center}
-.wall{border:2px dashed rgba(16,43,70,.2);border-radius:18px;padding:20px 22px;background:rgba(255,255,255,.55)}
-.wall b{font-family:var(--f-display);color:var(--navy)}
-.wall p{margin-top:4px;font-size:.93rem;color:var(--ink-soft)}
 
 /* homecoming */
 .homecoming{position:relative;padding:0 var(--gutter) clamp(80px,10vw,140px)}
@@ -798,13 +794,6 @@ small.fd-by{display:block}
       <button type="button" class="btn btn-navy" id="albumToggle" aria-controls="albumStage" aria-expanded="false">Spread the album</button>
       <span class="album-note" id="albumNote">Tap the pile to spread the photos out. Tap again to gather them up.</span>
     </div>
-  </div>
-
-  <div class="cel-wall">
-      <div class="wall">
-        <b>The memory wall</b>
-        <p>Approved quotes and photos from alumni will live here. Send yours through the app or bring it to Homecoming.</p>
-      </div>
   </div>
 
   <div class="homecoming" id="homecoming">
