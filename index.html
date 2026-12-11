@@ -559,6 +559,11 @@ small.fd-by{display:block}
 .dock a,.dock button{height:44px;border-radius:13px;gap:2px;padding:0 8px}
 .dock svg{width:16px;height:16px}.dock span{font-size:.6rem}
 .dock.is-on.is-away:not(:focus-within){opacity:0;transform:translateY(16px);pointer-events:none}}
+/* keep the dock clear of the chatbot button in the bottom-right corner */
+.dock{right:max(var(--gutter),92px)}
+@media (max-width:600px),(max-height:500px){.dock{right:78px;bottom:calc(19px + env(safe-area-inset-bottom))}}
+@media (max-width:520px){.dock{right:78px}}
+@media (max-width:359px){.dock{right:12px;bottom:calc(78px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1484,5 +1489,6 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 })();
 </script>
+<script src="https://mahatmaalumni.linkpc.net/widget/mahatma-alumni.js" async></script>
 </body>
 </html>
