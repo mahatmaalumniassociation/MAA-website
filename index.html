@@ -533,8 +533,10 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;letter-
 .foot-cols ul{list-style:none;display:grid;gap:8px;font-size:.92rem}
 .foot-cols a{text-decoration:none;opacity:.8}
 .foot-cols a:hover{opacity:1;text-decoration:underline}
-.foot-base .powered{color:var(--gold);text-decoration:none;font-weight:600}.foot-base .powered:hover,.foot-base .powered:focus-visible{text-decoration:underline}
-.foot-base{max-width:1240px;margin:50px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.65}
+.foot-base .powered{display:inline-flex;vertical-align:middle;margin-left:8px}.foot-base .powered img{display:block;height:34px;width:auto;transition:transform .25s}.foot-base .powered:hover img,.foot-base .powered:focus-visible img{transform:scale(1.05)}
+.foot-base{max-width:1240px;margin:50px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;align-items:center}
+.foot-base>span{opacity:.65}.foot-base>span.pb{opacity:1;display:inline-flex;align-items:center;color:rgba(255,255,255,.65)}
+.foot{padding-bottom:max(96px,calc(40px + env(safe-area-inset-bottom)))}
 @media (max-width:760px){.foot-in{grid-template-columns:1fr}.foot-cols{grid-template-columns:1fr 1fr}}
 
 /* quick jump + top */
@@ -912,7 +914,7 @@ small.fd-by{display:block}
       <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
     </nav>
   </div>
-  <div class="foot-base"><span>© 2026 Mahatma Alumni Association, Madurai</span><span>Once a Mahatmite. Always a Mahatmite.</span><span>Powered by <a class="powered" href="https://www.strawlabs.in" target="_blank" rel="noopener">S.T.R.A.W. Labs</a></span></div>
+  <div class="foot-base"><span>© 2026 Mahatma Alumni Association, Madurai</span><span>Once a Mahatmite. Always a Mahatmite.</span><span class="pb">Powered by <a class="powered" href="https://www.strawlabs.in" target="_blank" rel="noopener" aria-label="S.T.R.A.W. Labs"><img src="brand/strawlabs-logo.webp" alt="S.T.R.A.W. Labs, concept to clarity" width="640" height="118" loading="lazy" decoding="async"></a></span></div>
 </footer>
 
 <div class="dock" id="dock">
